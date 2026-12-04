@@ -1,0 +1,16 @@
+meta {
+  name: south01
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/shipping?weight=0.5&zone=south
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.total: eq 75
+}

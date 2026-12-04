@@ -1,0 +1,15 @@
+meta {
+  name: type-invalid
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/fine?days=5&type=magazine
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 400
+}

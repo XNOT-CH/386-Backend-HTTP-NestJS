@@ -1,0 +1,16 @@
+meta {
+  name: reserve01
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/fine?days=10&type=reserve
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.total: eq 140
+}

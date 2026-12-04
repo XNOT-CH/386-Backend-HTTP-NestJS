@@ -1,0 +1,16 @@
+meta {
+  name: residential01
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/electricity?units=100&type=residential
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.total: eq 340
+}

@@ -1,0 +1,16 @@
+meta {
+  name: general02
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/fine?days=8&type=general
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.total: eq 25
+}

@@ -1,0 +1,15 @@
+meta {
+  name: units-not-number
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/electricity?units=abc&type=residential
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 400
+}

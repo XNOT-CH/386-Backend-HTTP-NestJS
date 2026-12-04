@@ -1,0 +1,16 @@
+meta {
+  name: business01
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/electricity?units=500&type=business
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.total: eq 1940
+}

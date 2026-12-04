@@ -1,0 +1,15 @@
+meta {
+  name: weight-negative
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/shipping?weight=-1&zone=north
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 400
+}

@@ -1,0 +1,16 @@
+meta {
+  name: reference01
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/fine?days=60&type=reference
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.total: eq 500
+}

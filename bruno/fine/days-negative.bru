@@ -1,0 +1,15 @@
+meta {
+  name: days-negative
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/fine?days=-3&type=general
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 400
+}
